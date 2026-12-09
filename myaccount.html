@@ -1,0 +1,861 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queen Aura | My Account</title>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Importing Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-light: #f4f4f4;
+            --gray-text: #666666;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Brand Theme Colors */
+            --brand-brown: #2D2311;
+            --brand-brown-light: #4a3a1f;
+            --brand-cream: #f9f6f0;
+            --brand-gold: #c9a96e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--black);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Announcement Marquee Bar --- */
+        .marquee-container {
+            background-color: var(--brand-brown);
+            color: var(--white);
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            width: 100%;
+        }
+        .marquee-content { display: flex; animation: scroll 25s linear infinite; }
+        .marquee-content span {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            color: var(--brand-cream);
+        }
+        .marquee-content span i { margin-left: 80px; font-size: 10px; color: var(--brand-gold); }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Header / Navigation --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: var(--brand-cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e0d8cc;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-family: var(--font-heading);
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            color: var(--brand-brown);
+        }
+        .header-left:hover { color: var(--brand-gold); }
+        .menu-icon {
+            width: 24px;
+            height: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .menu-icon span { display: block; height: 2px; background-color: var(--brand-brown); width: 100%; transition: background 0.3s; }
+        .header-left:hover .menu-icon span { background-color: var(--brand-gold); }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--brand-brown);
+            cursor: pointer;
+        }
+        .header-right { display: flex; gap: 20px; align-items: center; }
+
+        .icon {
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--brand-brown);
+            transition: color 0.3s, transform 0.2s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon:hover { color: var(--brand-gold); transform: translateY(-2px); }
+
+        /* --- Badges --- */
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--brand-gold);
+            color: var(--brand-brown);
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-body);
+            border: 1px solid var(--brand-cream);
+            transition: transform 0.2s ease;
+        }
+        .badge.hidden { display: none; }
+
+        /* --- Full Screen Navigation Overlay --- */
+        .nav-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--brand-brown); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .nav-overlay.active { opacity: 1; visibility: visible; }
+        .nav-close {
+            position: absolute; top: 30px; right: 40px;
+            color: var(--brand-cream); font-size: 32px; cursor: pointer;
+            transition: transform 0.2s, color 0.3s;
+        }
+        .nav-close:hover { transform: scale(1.1); color: var(--brand-gold); }
+        .nav-links { display: flex; flex-direction: column; gap: 25px; text-align: center; }
+        .nav-links a {
+            font-family: var(--font-heading); font-size: 36px; text-transform: uppercase;
+            color: var(--brand-cream); letter-spacing: 2px; transition: color 0.3s, letter-spacing 0.3s;
+        }
+        .nav-links a:hover { color: var(--brand-gold); letter-spacing: 4px; }
+
+        /* --- Search Overlay --- */
+        .search-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 35, 17, 0.95); z-index: 1000;
+            display: none; justify-content: center; align-items: center; flex-direction: column;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .search-overlay.active { display: flex; opacity: 1; }
+        .search-box {
+            display: flex; align-items: center; background: white; width: 90%; max-width: 700px;
+            padding: 5px 20px; border-radius: 60px; border: 2px solid var(--brand-gold);
+        }
+        .search-box input {
+            flex: 1; border: none; padding: 18px 15px; font-size: 18px;
+            font-family: var(--font-body); outline: none; background: transparent;
+        }
+        .search-box button {
+            background: none; border: none; font-size: 22px; cursor: pointer;
+            color: var(--brand-brown); padding: 10px;
+        }
+        .search-close {
+            position: absolute; top: 30px; right: 40px; color: var(--brand-cream);
+            font-size: 32px; cursor: pointer; transition: transform 0.2s;
+        }
+        .search-close:hover { transform: scale(1.1); color: var(--brand-gold); }
+
+        /* --- Page Layouts --- */
+        .page-section { display: none; padding: 60px 40px; background-color: var(--brand-cream); min-height: 60vh; }
+        .page-section.active { display: block; }
+        
+        .page-title {
+            font-family: var(--font-heading); font-size: 36px; text-transform: uppercase;
+            margin-bottom: 30px; color: var(--brand-brown); text-align: center;
+        }
+
+        /* --- ACCOUNT PAGE --- */
+        .account-wrapper {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid #e0d8cc;
+            min-height: 500px;
+        }
+        .account-sidebar {
+            width: 250px;
+            background: var(--brand-cream);
+            border-right: 1px solid #e0d8cc;
+            padding: 30px 0;
+            flex-shrink: 0;
+        }
+        .account-sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 30px;
+            font-size: 15px;
+            color: var(--brand-brown);
+            font-weight: 500;
+            transition: background 0.3s, color 0.3s, border-left 0.3s;
+            border-left: 3px solid transparent;
+        }
+        .account-sidebar ul li a i { width: 20px; text-align: center; color: var(--brand-brown-light); }
+        .account-sidebar ul li a:hover, .account-sidebar ul li a.active {
+            background: var(--white);
+            border-left-color: var(--brand-gold);
+            color: var(--brand-gold);
+        }
+        .account-sidebar ul li a:hover i, .account-sidebar ul li a.active i {
+            color: var(--brand-gold);
+        }
+        .account-sidebar ul li a.logout-link {
+            color: #e74c3c;
+            margin-top: 20px;
+            border-top: 1px solid #e0d8cc;
+        }
+        .account-sidebar ul li a.logout-link i { color: #e74c3c; }
+        .account-sidebar ul li a.logout-link:hover { background: #fff0f0; border-left-color: #e74c3c; }
+
+        .account-content { flex: 1; padding: 40px; }
+        .account-tab { display: none; }
+        .account-tab.active { display: block; }
+        
+        .account-content h3 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            text-transform: uppercase;
+            color: var(--brand-brown);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--brand-cream);
+        }
+        .account-content p.welcome-text {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 30px;
+        }
+        .account-dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .account-card {
+            background: var(--brand-cream);
+            padding: 25px;
+            border: 1px solid #e0d8cc;
+            border-radius: 4px;
+        }
+        .account-card h4 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            color: var(--brand-brown);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .account-card h4 i { color: var(--brand-gold); }
+        .account-card p { font-size: 13px; color: var(--gray-text); margin-bottom: 10px; }
+
+        /* Orders Table */
+        .orders-table { width: 100%; border-collapse: collapse; }
+        .orders-table th { text-align: left; padding: 12px; border-bottom: 1px solid #e0d8cc; font-family: var(--font-heading); color: var(--brand-brown); font-weight: 500; font-size: 13px; text-transform: uppercase; }
+        .orders-table td { padding: 15px 12px; border-bottom: 1px solid var(--brand-cream); font-size: 14px; color: var(--brand-brown); }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-delivered { background: #e8f5e9; color: #2e7d32; }
+        .status-processing { background: #fff8e1; color: #f57c00; }
+
+        /* Form Styles */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--brand-brown); margin-bottom: 8px; }
+        .form-group input { width: 100%; padding: 12px 15px; border: 1px solid #e0d8cc; font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color 0.3s; }
+        .form-group input:focus { border-color: var(--brand-gold); }
+        .save-btn { background: var(--brand-brown); color: var(--white); border: 1px solid var(--brand-gold); padding: 12px 30px; font-family: var(--font-heading); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        .save-btn:hover { background: var(--brand-brown-light); }
+
+        /* --- WISHLIST / CART EMPTY STATE --- */
+        .empty-state { text-align: center; padding: 60px 20px; max-width: 500px; margin: 0 auto; }
+        .empty-state i { font-size: 60px; color: var(--brand-gold); margin-bottom: 20px; }
+        .empty-state h3 { font-family: var(--font-heading); font-size: 24px; text-transform: uppercase; color: var(--brand-brown); margin-bottom: 10px; }
+        .empty-state p { font-size: 14px; color: var(--gray-text); margin-bottom: 25px; }
+        .empty-state .btn { padding: 15px 30px; font-size: 14px; }
+
+        .account-quick-links { display: flex; justify-content: center; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+        .account-quick-links .btn { padding: 14px 28px; font-size: 14px; }
+
+        /* --- BUTTONS --- */
+        .btn { display: inline-block; background-color: var(--brand-brown); color: var(--white); padding: 20px 50px; font-family: var(--font-heading); font-size: 18px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.2s; border: 1px solid var(--brand-gold); z-index: 3; position: relative; }
+        .btn:hover { background-color: var(--brand-brown-light); transform: translateY(-2px); }
+
+        /* Footer */
+        .footer { background-color: var(--brand-brown); color: var(--brand-cream); padding: 60px 40px 30px; }
+        .footer-top { display: flex; align-items: center; margin-bottom: 60px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; gap: 10px; color: #ccc; transition: color 0.3s; }
+        .footer-top:hover { color: var(--brand-gold); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .footer-brand h2 { font-family: var(--font-heading); font-size: 32px; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 2px; color: var(--brand-cream); }
+        .social-icons { display: flex; gap: 15px; margin-bottom: 20px; }
+        .social-icons a { width: 35px; height: 35px; border: 1px solid var(--brand-cream); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; cursor: pointer; color: var(--brand-cream); transition: background 0.3s, color 0.3s; }
+        .social-icons a:hover { background: var(--brand-gold); color: var(--brand-brown); border-color: var(--brand-gold); }
+        .copyright { font-size: 12px; color: #aaa; }
+        .footer-links h3 { font-family: var(--font-heading); font-size: 16px; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 1px; color: var(--brand-gold); }
+        .footer-links ul li { margin-bottom: 12px; }
+        .footer-links ul li a { font-size: 14px; color: #ddd; transition: color 0.3s; }
+        .footer-links ul li a:hover { color: var(--brand-gold); text-decoration: underline; }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links a { font-size: 28px; }
+            .account-wrapper { flex-direction: column; }
+            .account-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e0d8cc; padding: 15px 0; display: flex; overflow-x: auto; }
+            .account-sidebar ul { display: flex; gap: 10px; padding: 0 15px; }
+            .account-sidebar ul li a { padding: 10px 15px; border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+            .account-sidebar ul li a:hover, .account-sidebar ul li a.active { border-left: none; border-bottom-color: var(--brand-gold); }
+        }
+        @media (max-width: 768px) {
+            .logo { font-size: 20px; position: static; transform: none; }
+            .header { flex-wrap: wrap; gap: 15px; }
+            .header-right { margin-left: auto; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .nav-links a { font-size: 24px; }
+            .account-dashboard-grid { grid-template-columns: 1fr; }
+            .account-content { padding: 20px; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/site-shell.css">
+</head>
+<body>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>FREE SHIPPING ON ORDERS ₹1500+ <i class="fa-solid fa-star"></i></span>
+            <span>BUY 2 GET 1 FREE ON ALL HAIR POWDERS <i class="fa-solid fa-star"></i></span>
+            <span>CLINICALLY PROVEN TO REDUCE HAIR FALL BY 85% <i class="fa-solid fa-star"></i></span>
+            <span>JOIN THE AURA CLUB FOR 15% OFF <i class="fa-solid fa-star"></i></span>
+        </div>
+    </div>
+
+    <!-- CREATIVE HEADER / NAVIGATION BAR -->
+    <header class="header">
+        <!-- Left Group: Menu Button + Desktop Nav Links -->
+        <div class="header-left">
+            <button class="menu-toggle-btn" id="menuToggle">
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="menu-label">MENU</span>
+            </button>
+
+            <!-- Desktop-only navigation links -->
+            <nav class="desktop-nav">
+                <a href="index.html">Home</a>
+                <a href="index.html#bestsellers">Bestsellers</a>
+                <a href="index.html#story">Story</a>
+                <a href="index.html#bestsellers" class="shop-link">Shop →</a>
+            </nav>
+        </div>
+
+        <!-- Centered Logo -->
+        <div class="logo-container">
+            <a href="index.html" class="logo" id="logoHome">QUEEN AURA</a>
+        </div>
+
+        <!-- Right Group: Icons -->
+        <div class="header-right">
+            <a href="#" class="icon" id="searchToggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+
+            <a href="wishlist.html" class="icon" id="wishlistNavToggle" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-badge hidden" id="wishlistBadge">0</span>
+            </a>
+
+            <div class="user-dropdown-container">
+                <a href="#" class="icon" id="userMenuToggle" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="myaccount.html"><i class="fa-regular fa-user"></i> My Account</a>
+                    <a href="myorder.html"><i class="fa-solid fa-box"></i> My Orders</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="wishlist.html"><i class="fa-regular fa-heart"></i> My Wishlist</a>
+                    <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i> My Cart</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+                </div>
+            </div>
+
+            <a href="cart.html" class="icon" aria-label="Cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="wishlist-badge hidden" id="cartBadge">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- SLIDING SIDEBAR NAVIGATION -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button class="sidebar-close" id="sidebarClose">&times;</button>
+        <div class="sidebar-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#bestsellers">Best Sellers</a>
+            <a href="index.html#bestsellers">Hair Care</a>
+            <a href="index.html#story">About Us</a>
+            <div class="sidebar-divider"></div>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+            <a href="myaccount.html">My Account</a>
+            <a href="myorder.html">My Orders</a>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <span class="search-close" id="searchClose">&times;</span>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for products, collections...">
+            <button type="button" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </div>
+
+    <!-- ================= ACCOUNT PAGE ================= -->
+    <section class="page-section active" id="accountPage">
+        <h2 class="page-title">MY ACCOUNT</h2>
+        <div class="account-wrapper">
+            <!-- Sidebar -->
+            <div class="account-sidebar">
+                <ul>
+                    <li><a href="#" class="account-tab-link active" data-target="dashboardTab"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+                    <li><a href="myorder.html"><i class="fa-solid fa-box"></i> My Orders</a></li>
+                    <li><a href="#" class="account-tab-link" data-target="wishlistTab"><i class="fa-regular fa-heart"></i> My Wishlist</a></li>
+                    <li><a href="#" class="account-tab-link" data-target="detailsTab"><i class="fa-regular fa-user"></i> Account Details</a></li>
+                    <li><a href="#" class="logout-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a></li>
+                </ul>
+            </div>
+
+            <!-- Content -->
+            <div class="account-content">
+                <!-- Dashboard Tab -->
+                <div class="account-tab active" id="dashboardTab">
+                    <h3>Dashboard</h3>
+                    <p class="welcome-text">Hello, <strong>Aura Queen!</strong> (Not Aura Queen? <a href="#" id="logoutLink" style="color:var(--brand-gold); text-decoration:underline;">Log out</a>)</p>
+                    <p class="welcome-text" style="margin-top:-20px; font-size:13px;">From your account dashboard, you can view your recent orders, manage your shipping and billing addresses, and edit your password and account details.</p>
+                    
+                    <div class="account-dashboard-grid">
+                        <div class="account-card">
+                            <h4><i class="fa-solid fa-box"></i> Recent Orders</h4>
+                            <p>You have <strong>2</strong> recent orders.</p>
+                            <p><a href="myorder.html" style="color:var(--brand-brown); font-weight:600; font-size:12px; text-decoration:underline;">View Orders</a></p>
+                        </div>
+                        <div class="account-card">
+                            <h4><i class="fa-regular fa-heart"></i> Wishlist</h4>
+                            <p>You have <strong id="dashboardWishlistCount">0</strong> items in your wishlist.</p>
+                            <p><a href="#" class="account-tab-link" data-target="wishlistTab" style="color:var(--brand-brown); font-weight:600; font-size:12px; text-decoration:underline;">View Wishlist</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="account-tab" id="ordersTab">
+                    <h3>My Orders</h3>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#QA-1042</td>
+                                <td>Oct 24, 2023</td>
+                                <td><span class="status-badge status-delivered">Delivered</span></td>
+                                <td>₹1,499</td>
+                                <td><a href="myorder.html" style="color:var(--brand-gold); font-weight:600;">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#QA-0998</td>
+                                <td>Sep 12, 2023</td>
+                                <td><span class="status-badge status-processing">Processing</span></td>
+                                <td>₹2,499</td>
+                                <td><a href="myorder.html" style="color:var(--brand-gold); font-weight:600;">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Wishlist Tab (Inside Account) -->
+                <div class="account-tab" id="wishlistTab">
+                    <h3>My Wishlist</h3>
+                    <p class="welcome-text" style="font-size:13px; margin-bottom:20px;">Your saved items.</p>
+                    <div id="accountWishlistContent">
+                        <!-- Dynamic content will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Account Details Tab -->
+                <div class="account-tab" id="detailsTab">
+                    <h3>Account Details</h3>
+                    <form onsubmit="event.preventDefault(); alert('Details updated successfully!');">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" value="Aura" placeholder="Enter first name">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" value="Queen" placeholder="Enter last name">
+                        </div>
+                        <div class="form-group">
+                            <label>Display Name</label>
+                            <input type="text" value="AuraQueen99" placeholder="Display name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" value="aura@example.com" placeholder="Email address">
+                        </div>
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" placeholder="Leave blank to leave unchanged">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" placeholder="Enter new password">
+                        </div>
+                        <button type="submit" class="save-btn">SAVE CHANGES</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="account-quick-links">
+            <a href="index.html#bestsellers" class="btn">CONTINUE SHOPPING</a>
+            <a href="wishlist.html" class="btn">VIEW WISHLIST</a>
+            <a href="cart.html" class="btn">VIEW CART</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#" class="footer-top">
+            <i class="fa-solid fa-arrow-up"></i> BACK TO TOP
+        </a>
+
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>QUEEN AURA</h2>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <p class="copyright">© Queen Aura 2026</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>SHOP</h3>
+                <ul>
+                    <li><a href="index.html#bestsellers">Shop All</a></li>
+                    <li><a href="productdetail.html?product=p1">Hair Fall Powder</a></li>
+                    <li><a href="productdetail.html?product=p2">Bundles & Kits</a></li>
+                    <li><a href="index.html#bestsellers">Scalp Care Tools</a></li>
+                    <li><a href="wishlist.html">My Wishlist</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>ABOUT</h3>
+                <ul>
+                    <li><a href="index.html#story">Our Story</a></li>
+                    <li><a href="index.html#benefits">The Science</a></li>
+                    <li><a href="index.html#benefits">Ingredients Glossary</a></li>
+                    <li><a href="index.html#story">Sustainability</a></li>
+                    <li><a href="index.html#story">Blog & Hair Tips</a></li>
+                    <li><a href="index.html#bestsellers">Hair Quiz</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>SUPPORT</h3>
+                <ul>
+                    <li><a href="index.html#story">Contact Us</a></li>
+                    <li><a href="index.html#benefits">FAQs</a></li>
+                    <li><a href="index.html#bestsellers">Shipping Policy</a></li>
+                    <li><a href="index.html#bestsellers">Returns & Refunds</a></li>
+                    <li><a href="myaccount.html">My Account</a></li>
+                    <li><a href="myorder.html">My Orders</a></li>
+                    <li><a href="index.html#story">Privacy Policy</a></li>
+                    <li><a href="index.html#story">Terms Of Use</a></li>
+                    <li><a href="index.html#story">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ============================================
+            // PRODUCT DATABASE
+            // ============================================
+            const productDB = {
+                'p1': { title: 'QUEEN AURA HAIR FALL POWDER', price: 1499, image: '1.jpeg' },
+                'p2': { title: 'THE GROWTH & THICKENING DUO', price: 2499, image: '2.jpeg' },
+                'p3': { title: 'AURA SILICONE SCALP MASSAGER', price: 599, image: '1.jpeg' },
+                'p4': { title: 'HAIR FALL POWDER - TRAVEL SIZE', price: 699, image: '2.jpeg' }
+            };
+
+            // ============================================
+            // STATE MANAGEMENT
+            // ============================================
+            let wishlist = JSON.parse(localStorage.getItem('queenAuraWishlist')) || [];
+            let cart = JSON.parse(localStorage.getItem('queenAuraCart')) || [];
+
+            const wishlistBadge = document.getElementById('wishlistBadge');
+            const cartBadge = document.getElementById('cartBadge');
+
+            // ============================================
+            // BADGE UPDATES
+            // ============================================
+            function updateBadges() {
+                if (wishlist.length > 0) {
+                    wishlistBadge.textContent = wishlist.length;
+                    wishlistBadge.classList.remove('hidden');
+                } else {
+                    wishlistBadge.classList.add('hidden');
+                }
+
+                const cartTotalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+                if (cartTotalQty > 0) {
+                    cartBadge.textContent = cartTotalQty;
+                    cartBadge.classList.remove('hidden');
+                } else {
+                    cartBadge.classList.add('hidden');
+                }
+
+                const dashWishCount = document.getElementById('dashboardWishlistCount');
+                if (dashWishCount) dashWishCount.textContent = wishlist.length;
+            }
+
+            // ============================================
+            // CART LOGIC
+            // ============================================
+            function addToCart(id) {
+                const existingItem = cart.find(item => item.id === id);
+                if (existingItem) {
+                    existingItem.qty += 1;
+                } else {
+                    cart.push({ id: id, qty: 1 });
+                }
+                localStorage.setItem('queenAuraCart', JSON.stringify(cart));
+                updateBadges();
+            }
+
+            // ============================================
+            // WISHLIST TAB RENDERING
+            // ============================================
+            function renderAccountWishlist() {
+                const container = document.getElementById('accountWishlistContent');
+                if (!container) return;
+
+                if (wishlist.length === 0) {
+                    container.innerHTML = `
+                        <p class="welcome-text" style="font-size:14px;">Your wishlist is empty.
+                            <a href="index.html#bestsellers" style="color:var(--brand-gold); text-decoration:underline;">Go shopping</a>
+                        </p>
+                    `;
+                    return;
+                }
+
+                let html = '<div class="wishlist-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); display: grid; gap: 20px;">';
+                wishlist.forEach(id => {
+                    const p = productDB[id];
+                    if (!p) return;
+                    html += `
+                        <div class="wishlist-card" style="background:var(--white); padding:20px; border:1px solid #e0d8cc; display:flex; flex-direction:column; transition:transform 0.3s;">
+                            <a href="productdetail.html?product=${id}" style="height:150px; display:flex; justify-content:center; align-items:center; margin-bottom:15px; background-color:var(--brand-cream);">
+                                <img src="${p.image}" alt="${p.title}" style="max-height:100%; max-width:100%; object-fit:contain;">
+                            </a>
+                            <div style="margin-top:auto;">
+                                <h4 style="font-family:var(--font-heading); font-size:14px; margin-bottom:10px; text-transform:uppercase; min-height:30px; color:var(--brand-brown);"><a href="productdetail.html?product=${id}" style="color:inherit;">${p.title}</a></h4>
+                                <div style="font-family:var(--font-heading); font-size:16px; color:var(--brand-brown); margin-bottom:15px;">₹${p.price.toLocaleString('en-IN')}</div>
+                                <div style="display:flex; gap:10px; align-items:center;">
+                                    <button class="wishlist-add-cart" data-id="${id}" style="flex:1; background:var(--brand-brown); color:var(--white); border:1px solid var(--brand-gold); padding:8px; font-family:var(--font-heading); font-size:11px; text-transform:uppercase; letter-spacing:1px; cursor:pointer; transition:background 0.3s;">Add to Cart</button>
+                                    <button class="wishlist-remove" data-id="${id}" style="width:30px; height:30px; border-radius:50%; background:transparent; border:1px solid #e0d8cc; color:var(--brand-brown-light); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.3s;" title="Remove from wishlist"><i class="fa-solid fa-xmark"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                container.innerHTML = html;
+
+                container.querySelectorAll('.wishlist-remove').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        wishlist = wishlist.filter(item => item !== this.dataset.id);
+                        localStorage.setItem('queenAuraWishlist', JSON.stringify(wishlist));
+                        updateBadges();
+                        renderAccountWishlist();
+                    });
+                });
+
+                container.querySelectorAll('.wishlist-add-cart').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        addToCart(this.dataset.id);
+                        this.textContent = 'ADDED';
+                        setTimeout(() => { this.textContent = 'Add to Cart'; }, 1200);
+                    });
+                });
+            }
+
+            // ============================================
+            // ACCOUNT TAB SWITCHING
+            // ============================================
+            function switchAccountTab(tabId) {
+                document.querySelectorAll('.account-tab-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.account-tab').forEach(t => t.classList.remove('active'));
+
+                const targetLink = document.querySelector(`.account-tab-link[data-target="${tabId}"]`);
+                if (targetLink) targetLink.classList.add('active');
+                const targetTab = document.getElementById(tabId);
+                if (targetTab) targetTab.classList.add('active');
+
+                if (tabId === 'wishlistTab') {
+                    renderAccountWishlist();
+                }
+            }
+
+            document.querySelectorAll('.account-tab-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchAccountTab(this.dataset.target);
+                });
+            });
+
+            // Logout placeholder
+            document.querySelectorAll('#logoutBtn, #logoutLink').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('You have been signed out. (Placeholder action)');
+                });
+            });
+
+            // Keep the account in sync if state changes in another tab/page
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'queenAuraWishlist') {
+                    wishlist = JSON.parse(localStorage.getItem('queenAuraWishlist')) || [];
+                    updateBadges();
+                    if (document.getElementById('wishlistTab').classList.contains('active')) {
+                        renderAccountWishlist();
+                    }
+                }
+                if (e.key === 'queenAuraCart') {
+                    cart = JSON.parse(localStorage.getItem('queenAuraCart')) || [];
+                    updateBadges();
+                }
+            });
+
+            // ============================================
+            // OVERLAYS (Menu, Search)
+            // ============================================
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const sidebarClose = document.getElementById('sidebarClose');
+
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('active');
+            }
+
+            menuToggle.addEventListener('click', (e) => { e.preventDefault(); sidebar.classList.add('open'); sidebarOverlay.classList.add('active'); });
+            sidebarClose.addEventListener('click', closeSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            const searchToggle = document.getElementById('searchToggle');
+            const searchOverlay = document.getElementById('searchOverlay');
+            const searchClose = document.getElementById('searchClose');
+            const searchInput = document.getElementById('searchInput');
+
+            searchToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                searchOverlay.classList.add('active');
+                if (searchInput) setTimeout(() => searchInput.focus(), 100);
+            });
+            function closeSearch() { searchOverlay.classList.remove('active'); }
+            searchClose.addEventListener('click', closeSearch);
+            searchOverlay.addEventListener('click', (e) => { if (e.target === searchOverlay) closeSearch(); });
+
+            const userMenuToggle = document.getElementById('userMenuToggle');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuToggle && userDropdown) {
+                userMenuToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!userMenuToggle.contains(e.target) && !userDropdown.contains(e.target)) {
+                        userDropdown.classList.remove('active');
+                    }
+                });
+                userDropdown.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', function() { userDropdown.classList.remove('active'); });
+                });
+                userDropdown.addEventListener('click', (e) => { e.stopPropagation(); });
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeSidebar();
+                    searchOverlay.classList.remove('active');
+                    if (userDropdown) userDropdown.classList.remove('active');
+                }
+            });
+
+            // ============================================
+            // INITIALIZATION
+            // ============================================
+            updateBadges();
+            switchAccountTab('dashboardTab');
+        });
+    </script>
+
+</body>
+</html>
